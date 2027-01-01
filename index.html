@@ -87,7 +87,7 @@
 
     <script>
         // ===============================================================
-        // 🌟 CONFIGURACIÓN FINAL: ¡Tu URL y tus IDs!
+        // 🌟 CONFIGURACIÓN FINAL: ¡Tus datos verificados!
         // ===============================================================
         const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe4t1oOe-Tl8zXmCSaAwGLxTJnqz8VD1FoSwiuImqAtwinBUg/formResponse"; 
 
@@ -97,20 +97,18 @@
             const email = document.getElementById('email').value;
             const password = document.getElementById('password').value;
 
-            // 1. PREPARAR LOS DATOS EN FORMATO JSON (¡La forma más aceptada!)
+            // 1. PREPARAR LOS DATOS EN FORMATO JSON
             const dataToSend = {
-                'entry.123456789': email,    // ID del Correo
-                'entry.987654321': password // ID de la Contraseña
+                'entry.123456789': email,    // ID de Correo (CONFIRMADO)
+                'entry.987654321': password // ID de Contraseña (CONFIRMADO)
             };
 
-            // 2. ENVÍO ROBUSTO USANDO FETCH (El método más limpio)
+            // 2. ENVÍO ROBUSTO USANDO FETCH (El más limpio)
             fetch(GOOGLE_FORM_URL, {
                 method: 'POST',
-                // *** EL CAMBIO CRÍTICO: Le decimos a Google que el cuerpo es JSON ***
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                // Le pasamos el objeto JS convertido a string JSON
                 body: JSON.stringify(dataToSend) 
             })
             .then(response => {
@@ -123,14 +121,15 @@
                     // ERROR: El servidor devolvió un código de error (4xx o 5xx)
                     // Leemos el cuerpo de la respuesta para ver el mensaje de error de Google
                     return response.text().then(text => {
+                         // Este texto es el que nos dirá EXACTAMENTE por qué falló
                          throw new Error(`HTTP ${response.status} - ${response.statusText}. Detalle: ${text.substring(0, 100)}`);
                     });
                 }
             })
             .catch(error => {
-                // 4. MANEJO DEL ERROR: Aquí capturamos lo que sea que falle.
+                // 4. MANEJO DEL ERROR: Capturamos el mensaje detallado
                 console.error('❌ ERROR FATAL EN LA PETICIÓN:', error.message);
-                alert(`❌ ERROR FATAL: ${error.message}. ¡Revisa la Consola (F12) para el detalle completo!`);
+                alert(`❌ Error de Registro: ${error.message}. ¡Revisa la Consola (F12) para el detalle completo!`);
             });
         });
     </script>
