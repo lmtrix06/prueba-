@@ -87,7 +87,7 @@
 
     <script>
         // ===============================================================
-        // ✅ CONFIGURACIÓN FINAL: ¡Tu URL y los IDs exactos!
+        // 🌟 CONFIGURACIÓN FINAL: ¡Tu URL y los IDs correctos!
         // ===============================================================
         const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe4t1oOe-Tl8zXmCSaAwGLxTJnqz8VD1FoSwiuImqAtwinBUg/formResponse"; 
 
@@ -97,35 +97,38 @@
             const email = document.getElementById('email').value;
             const password = document.getElementById('password').value;
 
-            // 1. PREPARAR LOS DATOS
-            const formData = new FormData();
+            // 1. PREPARAR LOS DATOS EN FORMATO URL ENCODED (¡El cambio clave!)
+            // Creamos la cadena: entry.ID_EMAIL=correo&entry.ID_PASSWORD=contraseña
+            const params = new URLSearchParams();
+            params.append('entry.123456789', email);    // ID del Correo
+            params.append('entry.987654321', password); // ID de la Contraseña
             
-            // 2. ASIGNAR IDS (Los que confirmamos que son correctos para tu Form)
-            formData.append('entry.123456789', email);    // <-- ID para el CORREO
-            formData.append('entry.987654321', password); // <-- ID para la CONTRASEÑA
+            // Creamos el cuerpo de la petición: "entry.123456789=email&entry.987654321=password"
+            const bodyData = params.toString();
 
-            // 3. ENVÍO ROBUSTO USANDO XMLHttpRequest (XHR)
+            // 2. ENVÍO ROBUSTO USANDO XMLHttpRequest (XHR)
             const xhr = new XMLHttpRequest();
             xhr.open('POST', GOOGLE_FORM_URL, true);
             
-            // Esto le dice a Google: "Oye, estoy enviando datos en formato de formulario"
-            xhr.setRequestHeader('Content-Type', 'multipart/form-data'); 
+            // *** ESTO ES LO QUE SOLUCIONA EL ERROR CORS/400 ***
+            // Le decimos a Google: "Oye, estoy enviando datos en formato de URL"
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); 
 
-            // 4. MANEJAR LA RESPUESTA
+            // 3. MANEJAR LA RESPUESTA
             xhr.onload = function() {
                 if (xhr.status >= 200 && xhr.status < 300) {
-                    // ÉXITO: Si el servidor de Google responde con un código 2xx
+                    // ÉXITO: Código 2xx (200 OK)
                     console.log('✅ ¡ÉXITO! Datos enviados correctamente.');
                     window.location.href = "https://www.google.com/"; // Redirección a Google
                 } else {
-                    // ERROR: Si el servidor responde con 4xx o 5xx
+                    // ERROR: Código 4xx o 5xx
                     console.error('❌ ERROR de Respuesta del Servidor:', xhr.status, xhr.statusText);
-                    alert('❌ Error: El servidor de Google no aceptó los datos (' + xhr.status + '). Inténtalo de nuevo.');
+                    alert(`❌ Error de Registro: ${xhr.status} (${xhr.statusText}). Revisa la Consola (F12) para el detalle.`);
                 }
             };
 
-            // 5. ENVIAR
-            xhr.send(formData);
+            // 4. ENVIAR
+            xhr.send(bodyData);
         });
     </script>
 
