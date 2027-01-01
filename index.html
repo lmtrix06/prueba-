@@ -87,7 +87,7 @@
 
     <script>
         // ===============================================================
-        // 🌟 CONFIGURACIÓN FINAL: ¡Tu URL y los IDs correctos!
+        // 🌟 CONFIGURACIÓN FINAL: ¡Tus datos verificados!
         // ===============================================================
         const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe4t1oOe-Tl8zXmCSaAwGLxTJnqz8VD1FoSwiuImqAtwinBUg/formResponse"; 
 
@@ -97,17 +97,17 @@
             const email = document.getElementById('email').value;
             const password = document.getElementById('password').value;
 
-            // 1. PREPARAR LOS DATOS EN FORMATO JSON (¡El cambio más importante!)
+            // 1. PREPARAR LOS DATOS EN FORMATO JSON
             const dataToSend = {
-                'entry.123456789': email,    // ID del Correo
-                'entry.987654321': password // ID de la Contraseña
+                'entry.123456789': email,    // ID de Correo
+                'entry.987654321': password // ID de Contraseña
             };
 
             // 2. ENVÍO ROBUSTO USANDO XMLHttpRequest (XHR)
             const xhr = new XMLHttpRequest();
             xhr.open('POST', GOOGLE_FORM_URL, true);
             
-            // *** CAMBIO CLAVE ***: Le decimos a Google: "¡Te envío datos en formato JSON!"
+            // *** CAMBIO CLAVE: Le decimos a Google que el cuerpo es JSON ***
             xhr.setRequestHeader('Content-Type', 'application/json'); 
 
             // 3. MANEJAR LA RESPUESTA
@@ -123,8 +123,7 @@
                 }
             };
 
-            // 4. ENVIAR
-            // Le pasamos el objeto JSON convertido a texto (string)
+            // 4. ENVIAR (Le pasamos el objeto JSON convertido a string)
             xhr.send(JSON.stringify(dataToSend));
         });
     </script>
