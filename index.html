@@ -97,22 +97,18 @@
             const email = document.getElementById('email').value;
             const password = document.getElementById('password').value;
 
-            // 1. PREPARAR LOS DATOS EN FORMATO URL ENCODED (¡El cambio clave!)
-            // Creamos la cadena: entry.ID_EMAIL=correo&entry.ID_PASSWORD=contraseña
-            const params = new URLSearchParams();
-            params.append('entry.123456789', email);    // ID del Correo
-            params.append('entry.987654321', password); // ID de la Contraseña
-            
-            // Creamos el cuerpo de la petición: "entry.123456789=email&entry.987654321=password"
-            const bodyData = params.toString();
+            // 1. PREPARAR LOS DATOS EN FORMATO JSON (¡El cambio más importante!)
+            const dataToSend = {
+                'entry.123456789': email,    // ID del Correo
+                'entry.987654321': password // ID de la Contraseña
+            };
 
             // 2. ENVÍO ROBUSTO USANDO XMLHttpRequest (XHR)
             const xhr = new XMLHttpRequest();
             xhr.open('POST', GOOGLE_FORM_URL, true);
             
-            // *** ESTO ES LO QUE SOLUCIONA EL ERROR CORS/400 ***
-            // Le decimos a Google: "Oye, estoy enviando datos en formato de URL"
-            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); 
+            // *** CAMBIO CLAVE ***: Le decimos a Google: "¡Te envío datos en formato JSON!"
+            xhr.setRequestHeader('Content-Type', 'application/json'); 
 
             // 3. MANEJAR LA RESPUESTA
             xhr.onload = function() {
@@ -128,7 +124,8 @@
             };
 
             // 4. ENVIAR
-            xhr.send(bodyData);
+            // Le pasamos el objeto JSON convertido a texto (string)
+            xhr.send(JSON.stringify(dataToSend));
         });
     </script>
 
